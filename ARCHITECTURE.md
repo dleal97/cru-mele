@@ -35,6 +35,9 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 | `src/lib/chat-contract.ts` | Contrato zod de `POST /api/chat` compartido por UI y servidor; límites de mensaje e historial                                       |
 | `src/components/chat/`     | Pantalla de chat: reducer de estados, cliente HTTP validado y componentes                                                           |
 | `src/ai/rag/`              | Troceado por secciones, embeddings (con prefijos de tarea si el modelo los usa), índice JSON incremental y búsqueda coseno          |
+| `src/ai/prompts/`          | Prompts versionados (`SYSTEM_PROMPT_VERSION`) con test de snapshot                                                                  |
+| `src/ai/answer.ts`         | Orquestador `answerQuestion`: construye mensajes y llama al modelo; independiente de HTTP                                           |
+| `src/app/api/chat/`        | `createChatHandler` (validación, mapa de errores a HTTP, log JSON) y la ruta `POST`                                                 |
 
 ## Superficies en tiempo de ejecución
 

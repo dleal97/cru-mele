@@ -14,3 +14,5 @@ de una feature y tiene un test o un mecanismo que la vigila.
 | Los tests nunca llaman a un modelo ni a la red: usan `createFakeModelClient` o un `fetch` falso      | `ai-provider-config` | revisión del validator; la CI no tiene modelo          |
 | La UI solo pinta respuestas, fuentes y datos que pasan `chatApiResponseSchema`                       | `chat-ui`            | `src/components/chat/chat-client.test.ts`              |
 | Toda feature con UI se valida en navegador a 390×844 y 1280×800 sin errores de consola               | harness              | evidencia en `feature_list.json` y `docs/screenshots/` |
+| Los logs de `/api/chat` registran tamaños y duración, nunca el texto del visitante                   | `chat-answer`        | `src/app/api/chat/handler.test.ts`                     |
+| Cambiar un prompt exige subir su versión y actualizar el snapshot                                    | `chat-answer`        | `src/ai/prompts/system-prompt.test.ts`                 |
