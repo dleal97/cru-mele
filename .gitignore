@@ -1,0 +1,27 @@
+# dependencias
+/node_modules
+/.pnpm-store/
+
+# tests y cobertura
+/coverage
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# índice RAG y cachés generadas (se regeneran con pnpm rag:index)
+/.cache/
+
+# logs de hooks y sistema
+.claude/logs/
+*.log
+.DS_Store
+
+# secretos: nunca se versionan (.env.example sí)
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo

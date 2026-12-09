@@ -1,0 +1,156 @@
+[
+  {
+    "id": "bootstrap-stack",
+    "area": "bootstrap",
+    "title": "Bootstrap técnico: Next.js + TypeScript + pnpm con gate de calidad",
+    "user_visible_behavior": "El repositorio arranca como app Next.js con una página inicial y ./init.sh ejecuta install, lint, formato, typecheck, tests y build.",
+    "depends_on": [],
+    "status": "not_started",
+    "verification": [
+      "pnpm install completa sin errores con el lockfile.",
+      "pnpm lint, pnpm format:check y pnpm typecheck salen con código 0.",
+      "pnpm test ejecuta al menos un test de la página inicial.",
+      "pnpm build sale con código 0.",
+      "./init.sh ejecuta el gate completo y sale con código 0."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "knowledge-seed",
+    "area": "data",
+    "title": "Base de conocimiento y datos ficticios del club",
+    "user_visible_behavior": "El repositorio contiene los documentos del club en knowledge/ y los equipos, entrenamientos, partidos y cuotas en data/club.json, validados con schema.",
+    "depends_on": ["bootstrap-stack"],
+    "status": "not_started",
+    "verification": [
+      "data/club.json se carga y valida con zod en un test.",
+      "Todos los partidos y entrenamientos referencian un equipo existente.",
+      "knowledge/ tiene al menos 8 documentos con título y aviso de datos ficticios.",
+      "No hay datos personales (teléfonos, DNI, emails reales) en knowledge/ ni data/."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "ai-provider-config",
+    "area": "ai",
+    "title": "Configuración del proveedor de modelos por entorno",
+    "user_visible_behavior": "El modelo de chat y el de embeddings se configuran con variables de entorno (Ollama local por defecto) y un fallo del proveedor se convierte en un error tipado con mensaje claro.",
+    "depends_on": ["bootstrap-stack"],
+    "status": "not_started",
+    "verification": [
+      "Tests de config: valores por defecto, overrides y URL inválida rechazada.",
+      "Tests del cliente con fetch falso: error de red y respuesta 5xx devuelven un error tipado sin detalles crudos.",
+      ".env.example documenta todas las variables; .env no se versiona."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "chat-ui",
+    "area": "chat",
+    "title": "Interfaz de chat responsive",
+    "user_visible_behavior": "La página / muestra un chat móvil primero con estados vacío (con preguntas sugeridas), enviando, error y respuesta, y el aviso de datos ficticios.",
+    "depends_on": ["bootstrap-stack"],
+    "status": "not_started",
+    "verification": [
+      "Tests de componente para los estados vacío, enviando, error y respuesta.",
+      "El envío está deshabilitado con mensaje vacío o mientras se espera respuesta.",
+      "Revisión en navegador a 390x844 y 1280x800 sin errores de consola."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "rag-index",
+    "area": "ai",
+    "title": "Indexación de la base de conocimiento",
+    "user_visible_behavior": "pnpm rag:index trocea knowledge/ por encabezados, genera embeddings y guarda el índice; reindexar sin cambios no recalcula embeddings.",
+    "depends_on": ["knowledge-seed", "ai-provider-config"],
+    "status": "not_started",
+    "verification": [
+      "Tests del troceado: ids estables, solape y límite de palabras.",
+      "Tests de búsqueda: similitud coseno y top-k con vectores conocidos.",
+      "Test de idempotencia: un documento sin cambios reutiliza su embedding.",
+      "pnpm rag:index contra Ollama local genera el índice."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "chat-answer",
+    "area": "chat",
+    "title": "Endpoint de chat con prompt versionado",
+    "user_visible_behavior": "POST /api/chat recibe el mensaje y el historial, llama al modelo con el system prompt versionado y la UI muestra la respuesta.",
+    "depends_on": ["ai-provider-config", "chat-ui"],
+    "status": "not_started",
+    "verification": [
+      "Tests del route handler con modelo falso: 200 con respuesta, 400 con entrada inválida o demasiado larga, 503 si el modelo no responde.",
+      "El system prompt vive en src/ai/prompts/ con versión y test de snapshot.",
+      "Prueba manual en navegador contra Ollama local."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "rag-answers-cited",
+    "area": "ai",
+    "title": "Respuestas con RAG y fuentes citadas",
+    "user_visible_behavior": "Las respuestas de texto usan los fragmentos más relevantes de knowledge/ y muestran las fuentes citadas; una fuente no recuperada nunca se muestra.",
+    "depends_on": ["rag-index", "chat-answer"],
+    "status": "not_started",
+    "verification": [
+      "Tests con modelo falso: las fuentes devueltas son un subconjunto de las recuperadas.",
+      "Salida del modelo validada con zod; JSON inválido produce un error controlado.",
+      "La UI muestra las fuentes bajo cada respuesta."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "club-tools",
+    "area": "ai",
+    "title": "Herramientas del club con function calling",
+    "user_visible_behavior": "El modelo puede llamar a get_next_match, get_training_schedule y get_fees y responde con los datos de data/club.json.",
+    "depends_on": ["knowledge-seed", "chat-answer"],
+    "status": "not_started",
+    "verification": [
+      "Tests de cada herramienta con reloj inyectado y parámetros inválidos.",
+      "Tests del bucle de herramientas con modelo falso, incluido el límite de iteraciones.",
+      "La respuesta registra qué herramientas se llamaron."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "guardrails",
+    "area": "ai",
+    "title": "Guardarraíles frente a inyección y preguntas fuera de ámbito",
+    "user_visible_behavior": "Melé rechaza con amabilidad las preguntas fuera de ámbito y los intentos de cambiar sus instrucciones, sin revelar el prompt.",
+    "depends_on": ["rag-answers-cited", "club-tools"],
+    "status": "not_started",
+    "verification": [
+      "Tests con frases de inyección conocidas: rechazo sin llamar al modelo.",
+      "Los fragmentos recuperados van delimitados y se tratan como datos.",
+      "Tests de salida: nunca aparece el system prompt en la respuesta."
+    ],
+    "evidence": [],
+    "notes": ""
+  },
+  {
+    "id": "evals",
+    "area": "quality",
+    "title": "Evals con preguntas de referencia",
+    "user_visible_behavior": "pnpm eval lanza 20 preguntas de referencia contra el modelo configurado y genera un informe con acierto de fuente, de herramienta y de rechazo, y latencia.",
+    "depends_on": ["guardrails"],
+    "status": "not_started",
+    "verification": [
+      "evals/golden.jsonl tiene 20 casos que cubren texto, herramientas, fuera de ámbito e inyección.",
+      "Tests del evaluador con respuestas simuladas.",
+      "pnpm eval contra Ollama local alcanza al menos el 80 % y el informe se guarda en evals/reports/."
+    ],
+    "evidence": [],
+    "notes": ""
+  }
+]
