@@ -1,0 +1,7 @@
+.next
+node_modules
+coverage
+.cache
+pnpm-lock.yaml
+.agents/skills
+evals/reports

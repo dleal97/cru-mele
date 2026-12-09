@@ -2,15 +2,15 @@
 
 ## Core Concepts
 
-| Concepto | Dónde vive | Campos clave |
-| --- | --- | --- |
-| Equipo | `data/club.json` → `teams` | `id`, `name`, `category` |
-| Entrenamiento | `data/club.json` → `trainings` | `teamId`, `weekday` (1 = lunes … 7 = domingo), `start`, `end`, `venue` |
-| Partido | `data/club.json` → `matches` | `id`, `teamId`, `date` (ISO 8601 con zona), `opponent`, `home`, `venue`, `result?` |
-| Cuota | `data/club.json` → `fees` | `category`, `amountEur`, `period`, `notes` |
-| Documento | `knowledge/*.md` | `slug` (nombre de fichero), `title` (primer `#`) |
-| Fragmento | índice generado (`.cache/rag-index.json`) | `id` (`<slug>#<n>`), `slug`, `title`, `text`, `embedding` |
-| Respuesta | `/api/chat` | `answer`, `sources[]`, `toolCalls[]`, `confidence` |
+| Concepto      | Dónde vive                                | Campos clave                                                                       |
+| ------------- | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| Equipo        | `data/club.json` → `teams`                | `id`, `name`, `category`                                                           |
+| Entrenamiento | `data/club.json` → `trainings`            | `teamId`, `weekday` (1 = lunes … 7 = domingo), `start`, `end`, `venue`             |
+| Partido       | `data/club.json` → `matches`              | `id`, `teamId`, `date` (ISO 8601 con zona), `opponent`, `home`, `venue`, `result?` |
+| Cuota         | `data/club.json` → `fees`                 | `category`, `amountEur`, `period`, `notes`                                         |
+| Documento     | `knowledge/*.md`                          | `slug` (nombre de fichero), `title` (primer `#`)                                   |
+| Fragmento     | índice generado (`.cache/rag-index.json`) | `id` (`<slug>#<n>`), `slug`, `title`, `text`, `embedding`                          |
+| Respuesta     | `/api/chat`                               | `answer`, `sources[]`, `toolCalls[]`, `confidence`                                 |
 
 ## Relationships
 

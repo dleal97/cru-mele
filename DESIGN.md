@@ -16,14 +16,14 @@ Dirección visual mínima para Melé. La UI es una sola pantalla de chat.
 Colores del club como acento, el resto neutro. Definidos como variables CSS
 en `src/app/globals.css`; modo oscuro con `prefers-color-scheme`.
 
-| Token | Claro | Oscuro | Uso |
-| --- | --- | --- | --- |
-| `--bg` | `#f7f7f5` | `#121212` | Fondo |
-| `--surface` | `#ffffff` | `#1e1e1e` | Burbujas y tarjetas |
-| `--text` | `#1a1a1a` | `#ececec` | Texto principal |
-| `--muted` | `#5f6368` | `#a0a0a0` | Texto secundario |
-| `--accent` | `#0b5d1e` | `#4cbb6c` | Botón enviar, enlaces, burbuja del usuario |
-| `--danger` | `#b3261e` | `#f2b8b5` | Errores |
+| Token       | Claro     | Oscuro    | Uso                                        |
+| ----------- | --------- | --------- | ------------------------------------------ |
+| `--bg`      | `#f7f7f5` | `#121212` | Fondo                                      |
+| `--surface` | `#ffffff` | `#1e1e1e` | Burbujas y tarjetas                        |
+| `--text`    | `#1a1a1a` | `#ececec` | Texto principal                            |
+| `--muted`   | `#5f6368` | `#a0a0a0` | Texto secundario                           |
+| `--accent`  | `#0b5d1e` | `#4cbb6c` | Botón enviar, enlaces, burbuja del usuario |
+| `--danger`  | `#b3261e` | `#f2b8b5` | Errores                                    |
 
 ## Componentes
 

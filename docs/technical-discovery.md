@@ -8,15 +8,15 @@ conocimiento) y `pnpm eval` (evaluar con preguntas de referencia).
 
 ## Candidate Stack
 
-| Pieza | Decisión | Motivo |
-| --- | --- | --- |
-| Framework | Next.js 15 (App Router) + React 19 + TypeScript estricto | UI y API en un repo; mismo stack que el proyecto del curso |
-| Runtime | Node 22, pnpm 10 | Fijados en `.nvmrc` y `packageManager` |
-| Validación | zod | Un schema para datos del club, salida del modelo y API |
-| Cliente de modelos | SDK `openai` con `baseURL` configurable | Ollama, LM Studio y la mayoría de APIs exponen el formato de OpenAI |
-| Modelo de chat | `qwen2.5:3b` en Ollama | Gratis, local, admite function calling, ~2 GB |
-| Modelo de embeddings | `nomic-embed-text` en Ollama | Gratis, local, rápido en CPU |
-| Tests | Vitest + Testing Library | Unitarios, de componentes y del route handler |
+| Pieza                | Decisión                                                 | Motivo                                                              |
+| -------------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
+| Framework            | Next.js 15 (App Router) + React 19 + TypeScript estricto | UI y API en un repo; mismo stack que el proyecto del curso          |
+| Runtime              | Node 22, pnpm 10                                         | Fijados en `.nvmrc` y `packageManager`                              |
+| Validación           | zod                                                      | Un schema para datos del club, salida del modelo y API              |
+| Cliente de modelos   | SDK `openai` con `baseURL` configurable                  | Ollama, LM Studio y la mayoría de APIs exponen el formato de OpenAI |
+| Modelo de chat       | `qwen2.5:3b` en Ollama                                   | Gratis, local, admite function calling, ~2 GB                       |
+| Modelo de embeddings | `nomic-embed-text` en Ollama                             | Gratis, local, rápido en CPU                                        |
+| Tests                | Vitest + Testing Library                                 | Unitarios, de componentes y del route handler                       |
 
 ## Data and Storage
 

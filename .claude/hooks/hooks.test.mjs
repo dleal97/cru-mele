@@ -47,7 +47,10 @@ describe("block-env", () => {
   });
 
   it("como script no escribe nada si la ruta está permitida", () => {
-    const result = run("block-env.mjs", { tool_name: "Read", tool_input: { file_path: "README.md" } });
+    const result = run("block-env.mjs", {
+      tool_name: "Read",
+      tool_input: { file_path: "README.md" },
+    });
     assert.equal(result.stdout, "");
     assert.equal(result.status, 0);
   });
@@ -74,7 +77,9 @@ describe("log-prompt", () => {
     const cwd = mkdtempSync(join(tmpdir(), "mele-hook-"));
     run("log-prompt.mjs", { prompt: "uno", cwd });
     run("log-prompt.mjs", { prompt: "dos", cwd });
-    const lines = readFileSync(join(cwd, ".claude", "logs", "prompts.log"), "utf8").trim().split("\n");
+    const lines = readFileSync(join(cwd, ".claude", "logs", "prompts.log"), "utf8")
+      .trim()
+      .split("\n");
     assert.equal(lines.length, 2);
     assert.equal(JSON.parse(lines[1]).preview, "dos");
   });

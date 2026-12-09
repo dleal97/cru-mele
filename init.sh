@@ -7,24 +7,18 @@ set -euo pipefail
 cd "$(dirname "$0")"
 echo "==> Repositorio: $(pwd)"
 
-echo "==> Tests de los hooks del agente"
-node --test .claude/hooks/*.test.mjs > /dev/null
-echo "    OK"
-
-if [ ! -f package.json ]; then
-  echo "==> Sin app todavía: la feature bootstrap-stack está pendiente."
-  echo "    Comandos previstos: pnpm install, lint, format:check, typecheck, test, build."
-  exit 0
-fi
-
 echo "==> Comprobando requisitos"
-command -v pnpm >/dev/null 2>&1 || { echo "Error: pnpm no encontrado (corepack enable)."; exit 1; }
 node_major="$(node --version | sed 's/^v\([0-9]*\).*/\1/')"
 if [ "$node_major" != "22" ]; then
   echo "Error: se requiere Node 22 (ver .nvmrc). Versión activa: $(node --version)."
   exit 1
 fi
+command -v pnpm >/dev/null 2>&1 || { echo "Error: pnpm no encontrado (corepack enable)."; exit 1; }
 echo "    node $(node --version) / pnpm $(pnpm --version)"
+
+echo "==> Tests de los hooks del agente"
+node --test .claude/hooks/*.test.mjs > /dev/null
+echo "    OK"
 
 echo "==> Instalando dependencias"
 if [ -f pnpm-lock.yaml ]; then
