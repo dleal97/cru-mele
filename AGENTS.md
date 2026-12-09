@@ -42,7 +42,11 @@ Sin base de datos: `data/club.json`, `knowledge/*.md` y un índice generado en
 | `pnpm rag:index` | Indexa `knowledge/` (requiere Ollama)                      |
 | `pnpm eval`      | Evals con preguntas de referencia (requiere Ollama)        |
 
-Modelos: `ollama pull qwen2.5:3b` y `ollama pull nomic-embed-text`.
+Modelos: `ollama pull qwen2.5:3b` y `ollama pull bge-m3`.
+
+Tras cambiar `knowledge/`, ejecutar `pnpm rag:index` (solo recalcula los
+documentos modificados). Para comparar modelos de embeddings:
+`pnpm rag:compare <modelo> <modelo>`.
 
 ## Code Quality
 

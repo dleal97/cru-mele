@@ -18,7 +18,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ai:check": "tsx scripts/ai-check.ts"
+    "ai:check": "tsx scripts/ai-check.ts",
+    "rag:index": "tsx scripts/rag-index.ts",
+    "rag:compare": "tsx scripts/compare-embeddings.ts"
   },
   "dependencies": {
     "next": "15.5.29",

@@ -1,0 +1,18 @@
+{"question": "¿Qué tengo que llevar al entrenamiento?", "expected": "equipacion"}
+{"question": "¿Cómo me apunto si nunca he jugado?", "expected": "como-apuntarse"}
+{"question": "¿Puedo probar antes de pagar?", "expected": "como-apuntarse"}
+{"question": "¿Hay descuento si apunto a mis dos hijos?", "expected": "cuotas"}
+{"question": "¿Me devuelven la cuota si me lesiono?", "expected": "cuotas"}
+{"question": "Me he lesionado en un partido, ¿qué hago?", "expected": "seguro-y-lesiones"}
+{"question": "¿Qué pasa si me doy un golpe en la cabeza?", "expected": "seguro-y-lesiones"}
+{"question": "¿Cuántos puntos vale un ensayo?", "expected": "reglas-basicas"}
+{"question": "¿Se puede pasar el balón hacia delante?", "expected": "reglas-basicas"}
+{"question": "¿Se suspende el entrenamiento si llueve?", "expected": "entrenamientos"}
+{"question": "¿Cómo vamos a los partidos fuera de casa?", "expected": "partidos-y-convocatorias"}
+{"question": "¿Cuándo sale la convocatoria del partido?", "expected": "partidos-y-convocatorias"}
+{"question": "¿Es obligatorio el protector bucal?", "expected": "equipacion"}
+{"question": "¿Pueden los padres dar instrucciones desde la banda?", "expected": "normas"}
+{"question": "¿Qué es el tercer tiempo?", "expected": "normas"}
+{"question": "¿Desde qué edad pueden jugar los niños?", "expected": "escuela"}
+{"question": "¿Hay placaje en la sub-12?", "expected": "escuela"}
+{"question": "¿Cómo contacto con el club?", "expected": "club"}

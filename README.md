@@ -14,10 +14,12 @@ ha construido (ver [AGENTS.md](AGENTS.md)).
 
 ## Arranque rápido
 
-Requisitos: Node 22, pnpm 10 y [Ollama](https://ollama.com).
+Requisitos: Node 22, pnpm 10 y [Ollama](https://ollama.com) con los modelos
+`qwen2.5:3b` y `bge-m3` (`ollama pull qwen2.5:3b && ollama pull bge-m3`).
 
 ```bash
 ./init.sh            # instala y verifica (lint, formato, tipos, tests, build)
+pnpm rag:index       # indexa la base de conocimiento
 pnpm dev             # http://localhost:3000
 ```
 

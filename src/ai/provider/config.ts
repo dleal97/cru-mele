@@ -13,7 +13,8 @@ export const DEFAULT_AI_CONFIG: AiConfig = {
   baseUrl: "http://localhost:11434/v1",
   apiKey: "ollama",
   chatModel: "qwen2.5:3b",
-  embeddingModel: "nomic-embed-text",
+  // Elegido midiendo la recuperación en español (evals/retrieval.jsonl).
+  embeddingModel: "bge-m3",
   timeoutMs: 60_000,
 };
 
