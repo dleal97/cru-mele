@@ -17,10 +17,12 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "ai:check": "tsx scripts/ai-check.ts"
   },
   "dependencies": {
     "next": "15.5.29",
+    "openai": "7.71.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
@@ -39,6 +41,7 @@
     "eslint-config-next": "15.5.29",
     "jsdom": "26.1.0",
     "prettier": "3.10.2",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   },

@@ -26,10 +26,12 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 
 ## Módulos
 
-| Módulo                 | Responsabilidad                                                                |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `src/lib/club/`        | Schema zod de los datos del club y `loadClubData()` con integridad referencial |
-| `src/lib/knowledge.ts` | Lectura de `knowledge/*.md` como documentos con `slug` y `title`               |
+| Módulo                 | Responsabilidad                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/club/`        | Schema zod de los datos del club y `loadClubData()` con integridad referencial                                                      |
+| `src/lib/knowledge.ts` | Lectura de `knowledge/*.md` como documentos con `slug` y `title`                                                                    |
+| `src/ai/provider/`     | Configuración por entorno, `ModelClient` (`chat`, `embed`) sobre cualquier API compatible con OpenAI y `AiError` con `kind` estable |
+| `src/ai/testing/`      | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                              |
 
 ## Superficies en tiempo de ejecución
 
@@ -38,4 +40,5 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 | Página de chat | `src/app/page.tsx`          | Renderizado en cliente para el chat |
 | API de chat    | `src/app/api/chat/route.ts` | Node runtime, sin estado            |
 | Indexador      | `scripts/rag-index.ts`      | Escribe `.cache/rag-index.json`     |
+| Diagnóstico    | `scripts/ai-check.ts`       | Comprueba que los modelos responden |
 | Evals          | `scripts/eval.ts`           | Escribe `evals/reports/`            |
