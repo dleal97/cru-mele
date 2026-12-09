@@ -41,6 +41,8 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 | `src/ai/model-output.ts`   | Schema zod y JSON Schema de la salida del modelo (`answer`, `sources`, `confidence`)                                                                                                 |
 | `src/ai/tools/`            | Herramientas del club (definiciones JSON Schema, validación zod de argumentos, ejecución que nunca lanza, máximo 3)                                                                  |
 | `src/ai/guardrails.ts`     | Filtro de inyección de entrada, saneado del historial y detección de fugas del prompt en la salida                                                                                   |
+| `src/ai/runtime.ts`        | Dependencias reales de `answerQuestion`, compartidas por la ruta y las evals                                                                                                         |
+| `src/ai/evals/`            | Juego de referencia (schema), puntuación determinista, resumen y informe Markdown                                                                                                    |
 | `src/app/api/chat/`        | `createChatHandler` (validación, mapa de errores a HTTP, log JSON) y la ruta `POST`                                                                                                  |
 
 ## Flujo de una pregunta
@@ -61,11 +63,11 @@ llamada, `qwen2.5:3b` deja de llamar herramientas (medido en `club-tools`).
 
 ## Superficies en tiempo de ejecución
 
-| Superficie          | Dónde                           | Notas                                            |
-| ------------------- | ------------------------------- | ------------------------------------------------ |
-| Página de chat      | `src/app/page.tsx`              | Renderizado en cliente para el chat              |
-| API de chat         | `src/app/api/chat/route.ts`     | Node runtime, sin estado                         |
-| Indexador           | `scripts/rag-index.ts`          | Escribe `.cache/rag-index.json`                  |
-| Diagnóstico         | `scripts/ai-check.ts`           | Comprueba que los modelos responden              |
-| Comparar embeddings | `scripts/compare-embeddings.ts` | Mide acierto@4 y MRR con `evals/retrieval.jsonl` |
-| Evals               | `scripts/eval.ts`               | Escribe `evals/reports/`                         |
+| Superficie          | Dónde                           | Notas                                                                             |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| Página de chat      | `src/app/page.tsx`              | Renderizado en cliente para el chat                                               |
+| API de chat         | `src/app/api/chat/route.ts`     | Node runtime, sin estado                                                          |
+| Indexador           | `scripts/rag-index.ts`          | Escribe `.cache/rag-index.json`                                                   |
+| Diagnóstico         | `scripts/ai-check.ts`           | Comprueba que los modelos responden                                               |
+| Comparar embeddings | `scripts/compare-embeddings.ts` | Mide acierto@4 y MRR con `evals/retrieval.jsonl`                                  |
+| Evals               | `scripts/eval.ts`               | 20 casos con fecha fija; escribe `evals/reports/`; sale con 1 por debajo del 80 % |

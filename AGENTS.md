@@ -44,6 +44,9 @@ Sin base de datos: `data/club.json`, `knowledge/*.md` y un índice generado en
 
 Modelos: `ollama pull qwen2.5:3b` y `ollama pull bge-m3`.
 
+Cambiar el modelo, un prompt, `knowledge/` o `data/` exige `pnpm eval` en
+verde (≥ 80 %) y adjuntar el informe de `evals/reports/` a la PR.
+
 Tras cambiar `knowledge/`, ejecutar `pnpm rag:index` (solo recalcula los
 documentos modificados). Para comparar modelos de embeddings:
 `pnpm rag:compare <modelo> <modelo>`.
