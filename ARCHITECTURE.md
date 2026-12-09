@@ -12,6 +12,7 @@ src/components/     componentes de UI reutilizables
 src/ai/             orquestación de IA: prompts, RAG, herramientas, guardarraíles
 src/lib/            dominio del club y utilidades sin dependencias de framework
 scripts/            CLIs (indexar, evaluar) que reutilizan src/
+agent/              orquestador del proceso de desarrollo (módulo 6); no lo importa la app
 ```
 
 ## Reglas de dependencia
@@ -21,6 +22,8 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
   `src/components`.
 - `src/app` y `scripts/` son los únicos puntos de entrada: componen `src/ai`
   y `src/lib`.
+- `agent/` no depende de `src/` ni `src/` de `agent/`: es herramienta de
+  desarrollo, no producto.
 - Nada fuera de `src/ai/provider` conoce el SDK de modelos. El resto recibe
   un cliente por parámetro, lo que permite usar el cliente falso en tests.
 

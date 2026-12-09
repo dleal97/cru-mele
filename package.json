@@ -21,7 +21,8 @@
     "ai:check": "tsx scripts/ai-check.ts",
     "rag:index": "tsx scripts/rag-index.ts",
     "rag:compare": "tsx scripts/compare-embeddings.ts",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "agent": "tsx agent/cli.ts"
   },
   "dependencies": {
     "next": "15.5.29",
