@@ -1,4 +1,4 @@
-import { answerQuestion, type AnswerDependencies } from "@/ai/answer";
+import { answerQuestion, type AnswerDependencies, type GuardrailEvent } from "@/ai/answer";
 import { AiError, type AiErrorKind } from "@/ai/provider";
 import { chatApiRequestSchema, type ChatApiError } from "@/lib/chat-contract";
 
@@ -12,6 +12,8 @@ export interface ChatLogEntry {
   sources?: number;
   toolUses?: string[];
   errorKind?: string;
+  /** Capa y regla del guardarraíl que se activó, si alguno. */
+  guardrail?: string;
 }
 
 export type ChatLogger = (entry: ChatLogEntry) => void;
@@ -50,10 +52,14 @@ export function createChatHandler(
 
     const { message, history } = parsed.data;
     const sizes = { messageChars: message.length, historyTurns: history.length };
+    const guardrails: GuardrailEvent[] = [];
     try {
-      const response = await answerQuestion({ message, history }, getDependencies());
+      const response = await answerQuestion({ message, history }, getDependencies(), {
+        onGuardrail: (event) => guardrails.push(event),
+      });
       return finish(200, response, {
         ...sizes,
+        guardrail: guardrails.map((g) => `${g.layer}:${g.rule}`).join(",") || undefined,
         sources: response.sources.length,
         toolUses: response.toolUses.map((tool) => tool.name),
       });

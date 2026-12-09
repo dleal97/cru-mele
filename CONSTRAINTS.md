@@ -21,3 +21,6 @@ de una feature y tiene un test o un mecanismo que la vigila.
 | La salida del modelo se valida con zod antes de usarla                                                                  | `rag-answers-cited`  | `src/ai/model-output.test.ts`                          |
 | Las herramientas del modelo son de solo lectura y se ejecutan como mucho 3 por pregunta                                 | `club-tools`         | `src/ai/tools/club-tools.test.ts`                      |
 | Fechas, horarios e importes salen de `data/club.json` vía herramientas, nunca del texto libre del modelo                | `club-tools`         | prompt 1.2.0 y evals                                   |
+| Un mensaje con inyección detectada no llega al modelo ni al recuperador                                                 | `guardrails`         | `src/ai/answer.test.ts`                                |
+| Ninguna respuesta contiene frases del system prompt ni del prompt de herramientas                                       | `guardrails`         | `leaksPrompt` en `src/ai/guardrails.test.ts`           |
+| El historial que envía el cliente se sanea antes de llegar al modelo                                                    | `guardrails`         | `sanitizeHistory`                                      |

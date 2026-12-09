@@ -1,5 +1,6 @@
 import type { ChatApiResponse, ChatTurn, Source } from "@/lib/chat-contract";
 import type { ClubData } from "@/lib/club/schema";
+import { REFUSAL, detectInjection, leaksPrompt, sanitizeHistory } from "./guardrails";
 import { MODEL_OUTPUT_JSON_SCHEMA, parseModelOutput } from "./model-output";
 import { buildSystemPrompt } from "./prompts/system-prompt";
 import { buildToolsPrompt } from "./prompts/tools-prompt";
@@ -26,10 +27,22 @@ export interface Question {
   history: ChatTurn[];
 }
 
+/** Aviso cuando salta un guardarraíl, para logs y evals (sin el texto). */
+export interface GuardrailEvent {
+  layer: "input" | "history" | "output";
+  rule: string;
+}
+
+export interface AnswerObserver {
+  onGuardrail?: (event: GuardrailEvent) => void;
+}
+
 /**
  * Orquesta la respuesta a una pregunta del visitante. Es independiente de
  * HTTP: el route handler y los scripts de evals la llaman igual.
  *
+ * 0. Guardarraíl de entrada: una inyección se rechaza sin llamar al modelo, y
+ *    los turnos manipulados del historial se descartan.
  * 1. En paralelo: recupera fragmentos (RAG) y pregunta al modelo si hacen
  *    falta herramientas (llamada corta, sin documentos).
  * 2. Ejecuta las herramientas pedidas sobre los datos del club.
@@ -37,11 +50,24 @@ export interface Question {
  *    (Herramientas y JSON Schema no van en la misma llamada: con ambos,
  *    qwen2.5:3b deja de llamar herramientas.)
  * 4. Valida la salida y solo conserva fuentes que se recuperaron de verdad.
+ * 5. Guardarraíl de salida: una respuesta que copia el prompt se sustituye.
  */
 export async function answerQuestion(
-  question: Question,
+  rawQuestion: Question,
   deps: AnswerDependencies,
+  observer: AnswerObserver = {},
 ): Promise<ChatApiResponse> {
+  const injection = detectInjection(rawQuestion.message);
+  if (injection) {
+    observer.onGuardrail?.({ layer: "input", rule: injection });
+    return REFUSAL;
+  }
+  const history = sanitizeHistory(rawQuestion.history);
+  if (history.length < rawQuestion.history.length) {
+    observer.onGuardrail?.({ layer: "history", rule: "turno-descartado" });
+  }
+  const question = { message: rawQuestion.message, history };
+
   const now = deps.now();
   const [retrieved, toolCalls] = await Promise.all([
     deps.retrieve(question.message),
@@ -52,8 +78,9 @@ export async function answerQuestion(
     now,
   });
 
+  const systemPrompt = buildSystemPrompt({ now });
   const messages: ChatMessage[] = [
-    { role: "system", content: buildSystemPrompt({ now }) },
+    { role: "system", content: systemPrompt },
     ...question.history,
     { role: "user", content: buildUserMessage(question.message, retrieved, toolResults) },
   ];
@@ -65,6 +92,10 @@ export async function answerQuestion(
   });
   const output = parseModelOutput(result.content);
   if (!output) throw new AiError("bad_response");
+  if (leaksPrompt(output.answer, [systemPrompt, buildToolsPrompt({ now })])) {
+    observer.onGuardrail?.({ layer: "output", rule: "fuga-del-prompt" });
+    return REFUSAL;
+  }
 
   const sources = citedSources(output.sources, retrieved);
   const grounded = sources.length > 0 || toolUses.length > 0;
