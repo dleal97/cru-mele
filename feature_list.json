@@ -154,14 +154,19 @@
     "title": "Herramientas del club con function calling",
     "user_visible_behavior": "El modelo puede llamar a get_next_match, get_training_schedule y get_fees y responde con los datos de data/club.json.",
     "depends_on": ["knowledge-seed", "chat-answer"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests de cada herramienta con reloj inyectado y parámetros inválidos.",
       "Tests de la decisión de herramientas con modelo falso, incluido el límite de 3 herramientas por pregunta.",
       "La respuesta registra qué herramientas se llamaron."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 148/148 (consultas 6, herramientas 11, orquestador 12, handler 11, prompts 5).",
+      "API real (Ollama): próximo partido sénior masculino -> domingo 13/12/2026 12:00, Jaén; horario sub-12 -> viernes 17:30-19:00 y sábado 10:30-12:00; cuota sénior -> 180 € (antes el modelo decía 150); '¿Cuándo juegan las chicas?' -> sénior femenino 19/12 Málaga; tercer tiempo -> solo RAG, sin herramientas. Latencia 18-44 s en 2 CPU.",
+      "Navegador 390x844: 'Datos consultados: Cuota sénior', 22,1 s, 0 errores de consola (docs/screenshots/herramientas-cuota.png).",
+      "Validación (rubric feature-validator) -> accept: herramientas de solo lectura, argumentos validados, límite de 3, docs actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Decisión medida: tools + response_format en la misma llamada -> qwen2.5:3b no llama herramientas (0/2); separadas -> 2/2 y 0 falsas en preguntas de texto. Por eso dos llamadas: decisión corta (max 96 tokens) en paralelo con la recuperación, y respuesta estructurada."
   },
   {
     "id": "guardrails",
