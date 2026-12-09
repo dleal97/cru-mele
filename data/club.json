@@ -1,0 +1,274 @@
+{
+  "club": {
+    "name": "CD Córdoba Rugby Unión",
+    "season": "2026/27",
+    "contactEmail": "info@example.org",
+    "homeVenue": "Campo Municipal Los Olivos (ficticio), Córdoba"
+  },
+  "teams": [
+    {
+      "id": "senior-masculino",
+      "name": "Sénior masculino XV",
+      "category": "senior",
+      "competition": "Liga territorial de XV (ficticia)"
+    },
+    {
+      "id": "senior-femenino",
+      "name": "Sénior femenino de rugby 7",
+      "category": "senior",
+      "competition": "Circuito andaluz de sevens (ficticio)"
+    },
+    {
+      "id": "escuela-sub12",
+      "name": "Escuela sub-12",
+      "category": "escuela",
+      "competition": "Concentraciones de escuelas (ficticias)"
+    },
+    {
+      "id": "escuela-sub16",
+      "name": "Escuela sub-16",
+      "category": "escuela",
+      "competition": "Liga de escuelas sub-16 (ficticia)"
+    }
+  ],
+  "trainings": [
+    {
+      "teamId": "senior-masculino",
+      "weekday": 2,
+      "start": "20:30",
+      "end": "22:00",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "senior-masculino",
+      "weekday": 4,
+      "start": "20:30",
+      "end": "22:00",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "senior-femenino",
+      "weekday": 1,
+      "start": "20:00",
+      "end": "21:30",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "senior-femenino",
+      "weekday": 3,
+      "start": "20:00",
+      "end": "21:30",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "escuela-sub12",
+      "weekday": 5,
+      "start": "17:30",
+      "end": "19:00",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "escuela-sub12",
+      "weekday": 6,
+      "start": "10:30",
+      "end": "12:00",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "escuela-sub16",
+      "weekday": 3,
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "teamId": "escuela-sub16",
+      "weekday": 5,
+      "start": "18:30",
+      "end": "20:00",
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    }
+  ],
+  "matches": [
+    {
+      "id": "sm-01",
+      "teamId": "senior-masculino",
+      "date": "2026-09-27T12:00:00+02:00",
+      "opponent": "CR Olivares de Jaén",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)",
+      "result": "24-17, victoria"
+    },
+    {
+      "id": "sm-02",
+      "teamId": "senior-masculino",
+      "date": "2026-10-11T12:00:00+02:00",
+      "opponent": "Rugby Linares Mineros",
+      "home": false,
+      "venue": "Campo de La Garza (ficticio), Linares",
+      "result": "12-19, derrota"
+    },
+    {
+      "id": "sm-03",
+      "teamId": "senior-masculino",
+      "date": "2026-10-25T12:00:00+01:00",
+      "opponent": "Úbeda Renacimiento RC",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)",
+      "result": "31-10, victoria"
+    },
+    {
+      "id": "sm-04",
+      "teamId": "senior-masculino",
+      "date": "2026-11-08T12:00:00+01:00",
+      "opponent": "CR Montilla Lagares",
+      "home": false,
+      "venue": "Estadio de Las Viñas (ficticio), Montilla",
+      "result": "22-22, empate"
+    },
+    {
+      "id": "sm-05",
+      "teamId": "senior-masculino",
+      "date": "2026-11-22T12:00:00+01:00",
+      "opponent": "Lucena Calderos RC",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)",
+      "result": "17-14, victoria"
+    },
+    {
+      "id": "sm-06",
+      "teamId": "senior-masculino",
+      "date": "2026-12-13T12:00:00+01:00",
+      "opponent": "CR Olivares de Jaén",
+      "home": false,
+      "venue": "Campo de Las Lagunillas (ficticio), Jaén"
+    },
+    {
+      "id": "sm-07",
+      "teamId": "senior-masculino",
+      "date": "2027-01-17T12:00:00+01:00",
+      "opponent": "Rugby Linares Mineros",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "id": "sm-08",
+      "teamId": "senior-masculino",
+      "date": "2027-01-31T12:00:00+01:00",
+      "opponent": "Úbeda Renacimiento RC",
+      "home": false,
+      "venue": "Campo de San Lorenzo (ficticio), Úbeda"
+    },
+    {
+      "id": "sm-09",
+      "teamId": "senior-masculino",
+      "date": "2027-02-14T12:00:00+01:00",
+      "opponent": "CR Montilla Lagares",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "id": "sm-10",
+      "teamId": "senior-masculino",
+      "date": "2027-02-28T12:00:00+01:00",
+      "opponent": "Lucena Calderos RC",
+      "home": false,
+      "venue": "Campo de La Calzada (ficticio), Lucena"
+    },
+    {
+      "id": "sf-01",
+      "teamId": "senior-femenino",
+      "date": "2026-10-18T10:00:00+02:00",
+      "opponent": "Seven de Otoño de Sevilla",
+      "home": false,
+      "venue": "Instalaciones La Cartuja (ficticio), Sevilla",
+      "result": "Segundo puesto"
+    },
+    {
+      "id": "sf-02",
+      "teamId": "senior-femenino",
+      "date": "2026-12-19T10:00:00+01:00",
+      "opponent": "Seven de Navidad de Málaga",
+      "home": false,
+      "venue": "Campo de El Palo (ficticio), Málaga"
+    },
+    {
+      "id": "sf-03",
+      "teamId": "senior-femenino",
+      "date": "2027-02-20T10:00:00+01:00",
+      "opponent": "Seven de Granada",
+      "home": false,
+      "venue": "Campo de La Chana (ficticio), Granada"
+    },
+    {
+      "id": "sf-04",
+      "teamId": "senior-femenino",
+      "date": "2027-04-17T10:00:00+02:00",
+      "opponent": "Seven de Primavera de Córdoba",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "id": "e12-01",
+      "teamId": "escuela-sub12",
+      "date": "2026-11-14T10:00:00+01:00",
+      "opponent": "Concentración de escuelas de Écija",
+      "home": false,
+      "venue": "Polideportivo de Écija (ficticio)",
+      "result": "Participación sin clasificación"
+    },
+    {
+      "id": "e12-02",
+      "teamId": "escuela-sub12",
+      "date": "2027-01-23T10:00:00+01:00",
+      "opponent": "Concentración de escuelas de Córdoba",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    },
+    {
+      "id": "e16-01",
+      "teamId": "escuela-sub16",
+      "date": "2026-11-28T11:00:00+01:00",
+      "opponent": "Escuela CR Olivares de Jaén",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)",
+      "result": "29-12, victoria"
+    },
+    {
+      "id": "e16-02",
+      "teamId": "escuela-sub16",
+      "date": "2026-12-12T11:00:00+01:00",
+      "opponent": "Escuela Rugby Linares Mineros",
+      "home": false,
+      "venue": "Campo de La Garza (ficticio), Linares"
+    },
+    {
+      "id": "e16-03",
+      "teamId": "escuela-sub16",
+      "date": "2027-02-06T11:00:00+01:00",
+      "opponent": "Escuela Lucena Calderos RC",
+      "home": true,
+      "venue": "Campo Municipal Los Olivos (ficticio)"
+    }
+  ],
+  "fees": [
+    {
+      "category": "senior",
+      "amountEur": 180,
+      "period": "temporada",
+      "includes": "Licencia federativa, seguro deportivo y camiseta de entrenamiento"
+    },
+    {
+      "category": "escuela",
+      "amountEur": 120,
+      "period": "temporada",
+      "includes": "Licencia federativa, seguro deportivo y equipación de juego"
+    },
+    {
+      "category": "socio",
+      "amountEur": 40,
+      "period": "año",
+      "includes": "Carné de socio y descuento en las actividades del club"
+    }
+  ]
+}

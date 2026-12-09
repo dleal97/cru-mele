@@ -24,6 +24,13 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 - Nada fuera de `src/ai/provider` conoce el SDK de modelos. El resto recibe
   un cliente por parámetro, lo que permite usar el cliente falso en tests.
 
+## Módulos
+
+| Módulo                 | Responsabilidad                                                                |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `src/lib/club/`        | Schema zod de los datos del club y `loadClubData()` con integridad referencial |
+| `src/lib/knowledge.ts` | Lectura de `knowledge/*.md` como documentos con `slug` y `title`               |
+
 ## Superficies en tiempo de ejecución
 
 | Superficie     | Dónde                       | Notas                               |
