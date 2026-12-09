@@ -22,6 +22,7 @@ const STATUS_BY_KIND: Record<AiErrorKind, number> = {
   rate_limited: 503,
   auth: 502,
   bad_response: 502,
+  not_indexed: 503,
 };
 
 /**

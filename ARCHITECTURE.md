@@ -26,18 +26,19 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 
 ## Módulos
 
-| Módulo                     | Responsabilidad                                                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/club/`            | Schema zod de los datos del club y `loadClubData()` con integridad referencial                                                      |
-| `src/lib/knowledge.ts`     | Lectura de `knowledge/*.md` como documentos con `slug` y `title`                                                                    |
-| `src/ai/provider/`         | Configuración por entorno, `ModelClient` (`chat`, `embed`) sobre cualquier API compatible con OpenAI y `AiError` con `kind` estable |
-| `src/ai/testing/`          | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                              |
-| `src/lib/chat-contract.ts` | Contrato zod de `POST /api/chat` compartido por UI y servidor; límites de mensaje e historial                                       |
-| `src/components/chat/`     | Pantalla de chat: reducer de estados, cliente HTTP validado y componentes                                                           |
-| `src/ai/rag/`              | Troceado por secciones, embeddings (con prefijos de tarea si el modelo los usa), índice JSON incremental y búsqueda coseno          |
-| `src/ai/prompts/`          | Prompts versionados (`SYSTEM_PROMPT_VERSION`) con test de snapshot                                                                  |
-| `src/ai/answer.ts`         | Orquestador `answerQuestion`: construye mensajes y llama al modelo; independiente de HTTP                                           |
-| `src/app/api/chat/`        | `createChatHandler` (validación, mapa de errores a HTTP, log JSON) y la ruta `POST`                                                 |
+| Módulo                     | Responsabilidad                                                                                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/club/`            | Schema zod de los datos del club y `loadClubData()` con integridad referencial                                                                                                       |
+| `src/lib/knowledge.ts`     | Lectura de `knowledge/*.md` como documentos con `slug` y `title`                                                                                                                     |
+| `src/ai/provider/`         | Configuración por entorno, `ModelClient` (`chat`, `embed`) sobre cualquier API compatible con OpenAI y `AiError` con `kind` estable                                                  |
+| `src/ai/testing/`          | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                                                                               |
+| `src/lib/chat-contract.ts` | Contrato zod de `POST /api/chat` compartido por UI y servidor; límites de mensaje e historial                                                                                        |
+| `src/components/chat/`     | Pantalla de chat: reducer de estados, cliente HTTP validado y componentes                                                                                                            |
+| `src/ai/rag/`              | Recuperador con recarga del índice al cambiar el fichero; troceado por secciones, embeddings (con prefijos de tarea si el modelo los usa), índice JSON incremental y búsqueda coseno |
+| `src/ai/prompts/`          | Prompts versionados (`SYSTEM_PROMPT_VERSION`) con test de snapshot                                                                                                                   |
+| `src/ai/answer.ts`         | Orquestador `answerQuestion`: recupera fragmentos, llama al modelo con salida estructurada y filtra fuentes; independiente de HTTP                                                   |
+| `src/ai/model-output.ts`   | Schema zod y JSON Schema de la salida del modelo (`answer`, `sources`, `confidence`)                                                                                                 |
+| `src/app/api/chat/`        | `createChatHandler` (validación, mapa de errores a HTTP, log JSON) y la ruta `POST`                                                                                                  |
 
 ## Superficies en tiempo de ejecución
 
