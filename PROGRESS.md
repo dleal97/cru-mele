@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `ai-provider-config`.
+- Siguiente paso: feature `chat-ui`.
 - Bloqueador actual: ninguno.
-- Última verificación: `knowledge-seed` aceptada; `./init.sh` en verde.
+- Última verificación: `ai-provider-config` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -52,3 +52,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 33 tests; casos negativos del schema.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `ai-provider-config`.
+
+### Sesión 004 — `ai-provider-config`
+
+- Fecha: 2026-12-09
+- Objetivo: frontera única con los modelos, configurable y con errores tipados.
+- Completado: `src/ai/provider` (config, `ModelClient`, `AiError`), cliente falso, `pnpm ai:check`, regla ESLint del SDK, entornos de Vitest separados.
+- Verificación ejecutada: `./init.sh` → 0; 57 tests; `pnpm ai:check` contra Ollama local en verde.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `chat-ui`.

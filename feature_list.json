@@ -50,14 +50,20 @@
     "title": "Configuración del proveedor de modelos por entorno",
     "user_visible_behavior": "El modelo de chat y el de embeddings se configuran con variables de entorno (Ollama local por defecto) y un fallo del proveedor se convierte en un error tipado con mensaje claro.",
     "depends_on": ["bootstrap-stack"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests de config: valores por defecto, overrides y URL inválida rechazada.",
       "Tests del cliente con fetch falso: error de red y respuesta 5xx devuelven un error tipado sin detalles crudos.",
       ".env.example documenta todas las variables; .env no se versiona."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 57/57 (config 8, cliente 13, cliente falso 5).",
+      "Escenarios 3 y 4 con fetch falso: red caída -> unavailable, 401 -> auth, 429 -> rate_limited, 500 -> unavailable, 400 -> bad_response, timeout 20 ms -> timeout; el mensaje nunca incluye el detalle del proveedor.",
+      "pnpm ai:check contra Ollama 0.40.21 local -> chat qwen2.5:3b responde 'listo' (480-4391 ms) y nomic-embed-text devuelve 768 dimensiones.",
+      "ESLint: importar 'openai' fuera de src/ai/provider produce 'Usa ModelClient de @/ai/provider.'",
+      "Validación (rubric feature-validator) -> accept: alcance respetado (sin prompts ni endpoint), .env.example coherente, ARCHITECTURE.md y CONSTRAINTS.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Sin reintentos automáticos (maxRetries 0): un modelo local caído debe fallar rápido y claro. Los tests .ts corren en Node porque el SDK rechaza jsdom."
   },
   {
     "id": "chat-ui",
