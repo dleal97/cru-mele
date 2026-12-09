@@ -10,7 +10,7 @@
 | Cuota         | `data/club.json` → `fees`                 | `category`, `amountEur`, `period`, `notes`                                         |
 | Documento     | `knowledge/*.md`                          | `slug` (nombre de fichero), `title` (primer `#`)                                   |
 | Fragmento     | índice generado (`.cache/rag-index.json`) | `id` (`<slug>#<n>`), `slug`, `title`, `text`, `embedding`                          |
-| Respuesta     | `/api/chat`                               | `answer`, `sources[]`, `toolCalls[]`, `confidence`                                 |
+| Respuesta     | `/api/chat`                               | `answer`, `sources[]`, `toolUses[]`, `confidence`                                  |
 
 ## Relationships
 

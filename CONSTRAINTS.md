@@ -3,12 +3,14 @@
 Reglas duraderas que cualquier agente o persona debe respetar. Cada una nace
 de una feature y tiene un test o un mecanismo que la vigila.
 
-| Regla                                                                                                | Origen               | Cómo se vigila                                  |
-| ---------------------------------------------------------------------------------------------------- | -------------------- | ----------------------------------------------- |
-| Ningún dato personal real (teléfonos, DNI, emails fuera de `example.org`) en `knowledge/` ni `data/` | `knowledge-seed`     | `src/lib/knowledge.test.ts`                     |
-| Todo documento de `knowledge/` lleva título `#` y el aviso de datos ficticios                        | `knowledge-seed`     | `src/lib/knowledge.test.ts`                     |
-| `data/club.json` valida contra `src/lib/club/schema.ts` y no tiene referencias rotas                 | `knowledge-seed`     | `src/lib/club/data.test.ts`                     |
-| Las fechas de partido llevan zona horaria explícita                                                  | `knowledge-seed`     | schema zod (`z.iso.datetime({ offset: true })`) |
-| Ningún secreto en el repo; `.env*` no se lee ni se versiona                                          | harness              | `.gitignore`, hook `block-env`, gitleaks en CI  |
-| Solo `src/ai/provider` importa el SDK `openai`; el resto usa `ModelClient`                           | `ai-provider-config` | regla `no-restricted-imports` de ESLint         |
-| Los tests nunca llaman a un modelo ni a la red: usan `createFakeModelClient` o un `fetch` falso      | `ai-provider-config` | revisión del validator; la CI no tiene modelo   |
+| Regla                                                                                                | Origen               | Cómo se vigila                                         |
+| ---------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------ |
+| Ningún dato personal real (teléfonos, DNI, emails fuera de `example.org`) en `knowledge/` ni `data/` | `knowledge-seed`     | `src/lib/knowledge.test.ts`                            |
+| Todo documento de `knowledge/` lleva título `#` y el aviso de datos ficticios                        | `knowledge-seed`     | `src/lib/knowledge.test.ts`                            |
+| `data/club.json` valida contra `src/lib/club/schema.ts` y no tiene referencias rotas                 | `knowledge-seed`     | `src/lib/club/data.test.ts`                            |
+| Las fechas de partido llevan zona horaria explícita                                                  | `knowledge-seed`     | schema zod (`z.iso.datetime({ offset: true })`)        |
+| Ningún secreto en el repo; `.env*` no se lee ni se versiona                                          | harness              | `.gitignore`, hook `block-env`, gitleaks en CI         |
+| Solo `src/ai/provider` importa el SDK `openai`; el resto usa `ModelClient`                           | `ai-provider-config` | regla `no-restricted-imports` de ESLint                |
+| Los tests nunca llaman a un modelo ni a la red: usan `createFakeModelClient` o un `fetch` falso      | `ai-provider-config` | revisión del validator; la CI no tiene modelo          |
+| La UI solo pinta respuestas, fuentes y datos que pasan `chatApiResponseSchema`                       | `chat-ui`            | `src/components/chat/chat-client.test.ts`              |
+| Toda feature con UI se valida en navegador a 390×844 y 1280×800 sin errores de consola               | harness              | evidencia en `feature_list.json` y `docs/screenshots/` |
