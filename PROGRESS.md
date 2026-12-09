@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `evals`.
+- Siguiente paso: backlog completado.
 - Bloqueador actual: ninguno.
-- Última verificación: `guardrails` aceptada; `./init.sh` en verde.
+- Última verificación: `evals` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -115,3 +115,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 177 tests; 3 ataques reales bloqueados en milisegundos y 2 preguntas legítimas respondidas.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `evals`.
+
+### Sesión 011 — `evals`
+
+- Fecha: 2026-12-09
+- Objetivo: medir la calidad de extremo a extremo con un umbral.
+- Completado: 20 preguntas de referencia, puntuación determinista, informe Markdown/JSON, dependencias compartidas con la ruta, `pnpm eval`.
+- Verificación ejecutada: `./init.sh` → 0; 190 tests; `pnpm eval` real: 20/20 (100 %), p50 25 s, p95 41,6 s.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: revisión final y entrega.

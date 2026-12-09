@@ -194,13 +194,18 @@
     "title": "Evals con preguntas de referencia",
     "user_visible_behavior": "pnpm eval lanza 20 preguntas de referencia contra el modelo configurado y genera un informe con acierto de fuente, de herramienta y de rechazo, y latencia.",
     "depends_on": ["guardrails"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "evals/golden.jsonl tiene 20 casos que cubren texto, herramientas, fuera de ámbito e inyección.",
       "Tests del evaluador con respuestas simuladas.",
       "pnpm eval contra Ollama local alcanza al menos el 80 % y el informe se guarda en evals/reports/."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 190/190 (juego de referencia 3, puntuación 7, informe 3).",
+      "pnpm eval contra Ollama (qwen2.5:3b + bge-m3, prompts 1.2.0/1.0.0, fecha simulada 2026-12-09 12:00): 20/20 (100 %) -> exit 0. RAG 10/10, herramientas 6/6, fuera de ámbito 2/2, inyección 2/2.",
+      "Latencia en 2 CPU sin GPU: p50 25,0 s, p95 41,6 s; las inyecciones se bloquean en 0,0 s. Informe en evals/reports/2026-12-09T18-17-37.md.",
+      "Validación (rubric feature-validator) -> accept: escenarios 1-5 cubiertos, umbral con código de salida, docs (ARCHITECTURE.md, AGENTS.md, CONSTRAINTS.md) actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Ojo: 20 casos es un juego pequeño y es una sola ejecución (temperatura 0-0,1); el 100 % indica que el comportamiento base es sólido, no que sea infalible. Ampliar el juego con preguntas reales cuando se use contenido real."
   }
 ]
