@@ -157,7 +157,7 @@
     "status": "not_started",
     "verification": [
       "Tests de cada herramienta con reloj inyectado y parámetros inválidos.",
-      "Tests del bucle de herramientas con modelo falso, incluido el límite de iteraciones.",
+      "Tests de la decisión de herramientas con modelo falso, incluido el límite de 3 herramientas por pregunta.",
       "La respuesta registra qué herramientas se llamaron."
     ],
     "evidence": [],

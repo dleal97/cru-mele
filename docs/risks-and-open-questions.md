@@ -9,9 +9,10 @@ Ninguno. El dominio, el alcance y el proveedor de modelos están decididos.
 - ¿Qué `top-k` y tamaño de fragmento dan mejores resultados con documentos
   cortos? Punto de partida: fragmentos por encabezado, máximo 900 palabras con
   150 de solape, `top-k = 4`. Se ajusta con las evals.
-- ¿`qwen2.5:3b` elige bien entre tres herramientas en español? Si las evals de
-  herramientas bajan del umbral, probar `qwen2.5:7b`.
-- ¿Cuánto tarda una respuesta en CPU? Primera medición (2 CPU, sin GPU): 14–31 s con RAG de 4 fragmentos. Medir en `evals` y documentarlo.
+- ¿`qwen2.5:3b` elige bien entre tres herramientas en español? Primera prueba
+  real: 4 de 4 (incluido «¿Cuándo juegan las chicas?» → sénior femenino). Las
+  evals lo medirán con más casos; si baja del umbral, probar `qwen2.5:7b`.
+- ¿Cuánto tarda una respuesta en CPU? Primera medición (2 CPU, sin GPU): 14–31 s con RAG de 4 fragmentos; 18–44 s con la llamada de herramientas. Medir en `evals` y documentarlo.
 
 ## Later / Not MVP
 

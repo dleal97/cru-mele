@@ -36,6 +36,7 @@ describe("createModelClient · chat", () => {
       tools: [{ name: "get_fees", description: "Cuotas", parameters: { type: "object" } }],
       jsonSchema: { name: "respuesta", schema: { type: "object" } },
       temperature: 0,
+      maxTokens: 64,
     });
 
     expect(result).toEqual({ content: "¡Hola!", toolCalls: [] });
@@ -43,6 +44,7 @@ describe("createModelClient · chat", () => {
     expect(requests[0]!.body).toMatchObject({
       model: "qwen2.5:3b",
       temperature: 0,
+      max_tokens: 64,
       messages: [
         { role: "system", content: "Eres Melé" },
         { role: "user", content: "Hola" },

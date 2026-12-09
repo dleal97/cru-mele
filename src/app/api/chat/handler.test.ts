@@ -1,9 +1,13 @@
 import { AiError } from "@/ai/provider";
+import { loadClubData } from "@/lib/club/data";
 import { createFakeModelClient, textReply, type FakeReply } from "@/ai/testing/fake-client";
 
 /** Salida estructurada del modelo, como la devuelve con `jsonSchema`. */
 const modelAnswer = (answer: string) =>
   textReply(JSON.stringify({ answer, sources: [], confidence: "media" }));
+
+/** La primera llamada decide herramientas; en estos tests no hace falta ninguna. */
+const noTools = textReply("sin datos");
 import { createChatHandler, type ChatLogEntry } from "./handler";
 
 const now = () => new Date("2026-12-09T17:00:00Z");
@@ -12,7 +16,7 @@ function setup(replies: FakeReply[] = []) {
   const client = createFakeModelClient(replies);
   const logs: ChatLogEntry[] = [];
   const handler = createChatHandler(
-    () => ({ client, now, retrieve: async () => [] }),
+    () => ({ client, now, retrieve: async () => [], clubData: loadClubData() }),
     (entry) => logs.push(entry),
   );
   return { client, logs, handler };
@@ -27,7 +31,7 @@ const post = (body: unknown) =>
 
 describe("POST /api/chat", () => {
   it("escenario 1: responde 200 con una respuesta que cumple el contrato", async () => {
-    const { handler } = setup([modelAnswer("¡Bienvenido al club!")]);
+    const { handler } = setup([noTools, modelAnswer("¡Bienvenido al club!")]);
 
     const response = await handler(post({ message: "Hola", history: [] }));
 
@@ -64,7 +68,7 @@ describe("POST /api/chat", () => {
     ["bad_response", 502],
     ["not_indexed", 503],
   ] as const)("escenario 3: traduce %s a HTTP %i con el mensaje claro", async (kind, status) => {
-    const { handler } = setup([new AiError(kind)]);
+    const { handler } = setup([noTools, new AiError(kind)]);
 
     const response = await handler(post({ message: "Hola" }));
 
@@ -76,6 +80,7 @@ describe("POST /api/chat", () => {
 
   it("escenario 3: un error inesperado se trata como bad_response", async () => {
     const { handler } = setup([
+      noTools,
       () => {
         throw new Error("fallo interno con detalles");
       },
@@ -88,7 +93,7 @@ describe("POST /api/chat", () => {
   });
 
   it("escenario 5: registra duración y tamaños, nunca el texto", async () => {
-    const { handler, logs } = setup([modelAnswer("Respuesta")]);
+    const { handler, logs } = setup([noTools, modelAnswer("Respuesta")]);
 
     await handler(post({ message: "Mi pregunta secreta", history: [] }));
 

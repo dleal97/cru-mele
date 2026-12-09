@@ -31,6 +31,8 @@ export interface ChatRequest {
   /** Fuerza una salida JSON que cumpla este JSON Schema (structured output). */
   jsonSchema?: { name: string; schema: Record<string, unknown> };
   temperature?: number;
+  /** Tope de tokens generados; abarata llamadas de decisión. */
+  maxTokens?: number;
 }
 
 export interface ChatResult {
