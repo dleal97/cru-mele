@@ -134,14 +134,19 @@
     "title": "Respuestas con RAG y fuentes citadas",
     "user_visible_behavior": "Las respuestas de texto usan los fragmentos más relevantes de knowledge/ y muestran las fuentes citadas; una fuente no recuperada nunca se muestra.",
     "depends_on": ["rag-index", "chat-answer"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests con modelo falso: las fuentes devueltas son un subconjunto de las recuperadas.",
       "Salida del modelo validada con zod; JSON inválido produce un error controlado.",
       "La UI muestra las fuentes bajo cada respuesta."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 126/126 (salida del modelo 6, recuperador 4, orquestador 8, handler 11).",
+      "API real con Ollama (qwen2.5:3b + bge-m3): tercer tiempo -> fuente normas, alta; qué llevar -> equipacion, alta; cómo apuntarse -> como-apuntarse, alta; cuota sénior -> reconoce que no tiene el importe (media, sin inventar); paella -> rechazo, sin fuentes, baja.",
+      "Navegador 390x844 con el modelo real: respuesta con 'Fuentes: Normas de convivencia' en 17,5 s, 0 errores de consola (docs/screenshots/despues-del-rag.png).",
+      "Validación (rubric feature-validator) -> accept: fuentes inventadas descartadas (test), etiquetas de datos no manipulables (test), prompt 1.1.0 con snapshot, ARCHITECTURE.md y CONSTRAINTS.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Antes/después: sin RAG el modelo explicaba el tercer tiempo como un periodo de juego; con RAG lo explica bien y cita 'Normas de convivencia'. Latencia en esta máquina (2 CPU, sin GPU): 14-31 s; anotado en riesgos."
   },
   {
     "id": "club-tools",
