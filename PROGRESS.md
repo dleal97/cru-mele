@@ -124,3 +124,18 @@
 - Verificación ejecutada: `./init.sh` → 0; 190 tests; `pnpm eval` real: 20/20 (100 %), p50 25 s, p95 41,6 s.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: revisión final y entrega.
+
+### Sesión 012 — orquestador propio (módulo 6)
+
+- Fecha: 2026-12-09
+- Objetivo: el proceso de desarrollo como código sobre el mismo arnés.
+- Completado: `agent/` con flujo en tabla, reglas comprobadas con Git (dos
+  propias: no tocar el arnés y no añadir dependencias que la spec no pide),
+  bucle con commit del host, motor de ensayo con trampas y motor de comando
+  (`claude -p`, `opencode run`); `pnpm agent`.
+- Verificación ejecutada: 13 tests en repos Git temporales; demostraciones
+  del CLI: flujo completo con commit, trampas `dependency` y `validator`
+  paradas por su regla sin commit, y spec rechazada por una persona.
+- Limitación: el motor de comando no se ha ejecutado con un agente real en
+  esta sesión (sí con un agente de línea de comandos falso en tests).
+- Siguiente mejor paso: documentación de entrega.
