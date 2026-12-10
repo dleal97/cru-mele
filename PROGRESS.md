@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `knowledge-seed`.
+- Siguiente paso: feature `ai-provider-config`.
 - Bloqueador actual: ninguno.
-- Última verificación: `bootstrap-stack` aceptada; `./init.sh` en verde desde un clon limpio.
+- Última verificación: `knowledge-seed` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -43,3 +43,12 @@
   mensaje claro.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `knowledge-seed`.
+
+### Sesión 003 — `knowledge-seed`
+
+- Fecha: 2026-12-09
+- Objetivo: contenido ficticio del club y datos validados.
+- Completado: 10 documentos en `knowledge/`, `data/club.json`, schema zod con integridad referencial, cargador de documentos, `CONSTRAINTS.md`.
+- Verificación ejecutada: `./init.sh` → 0; 33 tests; casos negativos del schema.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `ai-provider-config`.

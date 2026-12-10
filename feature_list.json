@@ -28,15 +28,21 @@
     "title": "Base de conocimiento y datos ficticios del club",
     "user_visible_behavior": "El repositorio contiene los documentos del club en knowledge/ y los equipos, entrenamientos, partidos y cuotas en data/club.json, validados con schema.",
     "depends_on": ["bootstrap-stack"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "data/club.json se carga y valida con zod en un test.",
       "Todos los partidos y entrenamientos referencian un equipo existente.",
       "knowledge/ tiene al menos 8 documentos con título y aviso de datos ficticios.",
       "No hay datos personales (teléfonos, DNI, emails reales) en knowledge/ ni data/."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 33/33 (club data 9, knowledge 23, página 1).",
+      "data/club.json: 4 equipos, 8 entrenamientos, 20 partidos (9 jugados con resultado), 3 cuotas; valida con zod y sin referencias rotas.",
+      "knowledge/: 10 documentos con título y aviso de datos ficticios; test sin teléfonos, DNI ni emails fuera de example.org.",
+      "Casos negativos probados: fecha ausente, fecha sin zona, equipo desconocido, equipo sin declarar, id duplicado, entrenamiento invertido.",
+      "Validación (rubric feature-validator) -> accept: alcance respetado (sin consultas ni RAG), CONSTRAINTS.md y ARCHITECTURE.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Todo el contenido es ficticio. Las fechas de partido llevan zona horaria; los horarios e importes viven solo en data/club.json para tener una única fuente."
   },
   {
     "id": "ai-provider-config",
