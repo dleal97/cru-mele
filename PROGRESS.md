@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `rag-answers-cited`.
+- Siguiente paso: feature `club-tools`.
 - Bloqueador actual: ninguno.
-- Última verificación: `chat-answer` aceptada; `./init.sh` en verde.
+- Última verificación: `rag-answers-cited` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -88,3 +88,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 109 tests; API y navegador contra Ollama; 503 con el modelo inalcanzable. Hallazgo: sin RAG el modelo inventa datos.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `rag-answers-cited`.
+
+### Sesión 008 — `rag-answers-cited`
+
+- Fecha: 2026-12-09
+- Objetivo: respuestas basadas en `knowledge/` con fuentes citadas.
+- Completado: recuperador con recarga del índice, salida estructurada validada con zod, fragmentos delimitados, filtro de fuentes, prompt 1.1.0, error `not_indexed`.
+- Verificación ejecutada: `./init.sh` → 0; 126 tests; 5 preguntas reales por API y una en navegador; el caso del tercer tiempo pasa de mal a bien.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `club-tools`.

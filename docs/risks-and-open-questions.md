@@ -11,7 +11,7 @@ Ninguno. El dominio, el alcance y el proveedor de modelos están decididos.
   150 de solape, `top-k = 4`. Se ajusta con las evals.
 - ¿`qwen2.5:3b` elige bien entre tres herramientas en español? Si las evals de
   herramientas bajan del umbral, probar `qwen2.5:7b`.
-- ¿Cuánto tarda una respuesta en CPU? Medir en `evals` y documentarlo.
+- ¿Cuánto tarda una respuesta en CPU? Primera medición (2 CPU, sin GPU): 14–31 s con RAG de 4 fragmentos. Medir en `evals` y documentarlo.
 
 ## Later / Not MVP
 

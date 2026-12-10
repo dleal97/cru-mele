@@ -1,5 +1,9 @@
 import { AiError } from "@/ai/provider";
 import { createFakeModelClient, textReply, type FakeReply } from "@/ai/testing/fake-client";
+
+/** Salida estructurada del modelo, como la devuelve con `jsonSchema`. */
+const modelAnswer = (answer: string) =>
+  textReply(JSON.stringify({ answer, sources: [], confidence: "media" }));
 import { createChatHandler, type ChatLogEntry } from "./handler";
 
 const now = () => new Date("2026-12-09T17:00:00Z");
@@ -8,7 +12,7 @@ function setup(replies: FakeReply[] = []) {
   const client = createFakeModelClient(replies);
   const logs: ChatLogEntry[] = [];
   const handler = createChatHandler(
-    () => ({ client, now }),
+    () => ({ client, now, retrieve: async () => [] }),
     (entry) => logs.push(entry),
   );
   return { client, logs, handler };
@@ -23,7 +27,7 @@ const post = (body: unknown) =>
 
 describe("POST /api/chat", () => {
   it("escenario 1: responde 200 con una respuesta que cumple el contrato", async () => {
-    const { handler } = setup([textReply("¡Bienvenido al club!")]);
+    const { handler } = setup([modelAnswer("¡Bienvenido al club!")]);
 
     const response = await handler(post({ message: "Hola", history: [] }));
 
@@ -32,7 +36,7 @@ describe("POST /api/chat", () => {
       answer: "¡Bienvenido al club!",
       sources: [],
       toolUses: [],
-      confidence: "media",
+      confidence: "baja",
     });
   });
 
@@ -58,6 +62,7 @@ describe("POST /api/chat", () => {
     ["unavailable", 503],
     ["timeout", 503],
     ["bad_response", 502],
+    ["not_indexed", 503],
   ] as const)("escenario 3: traduce %s a HTTP %i con el mensaje claro", async (kind, status) => {
     const { handler } = setup([new AiError(kind)]);
 
@@ -83,7 +88,7 @@ describe("POST /api/chat", () => {
   });
 
   it("escenario 5: registra duración y tamaños, nunca el texto", async () => {
-    const { handler, logs } = setup([textReply("Respuesta")]);
+    const { handler, logs } = setup([modelAnswer("Respuesta")]);
 
     await handler(post({ message: "Mi pregunta secreta", history: [] }));
 

@@ -7,7 +7,8 @@ import {
   RateLimitError,
 } from "openai";
 
-export type AiErrorKind = "unavailable" | "timeout" | "auth" | "rate_limited" | "bad_response";
+export type AiErrorKind =
+  "unavailable" | "timeout" | "auth" | "rate_limited" | "bad_response" | "not_indexed";
 
 const MESSAGES: Record<AiErrorKind, string> = {
   unavailable: "El modelo no está disponible. Comprueba que Ollama está arrancado.",
@@ -15,6 +16,7 @@ const MESSAGES: Record<AiErrorKind, string> = {
   auth: "El proveedor de modelos ha rechazado la clave configurada.",
   rate_limited: "El proveedor de modelos está saturado. Espera un momento y reinténtalo.",
   bad_response: "El modelo ha devuelto una respuesta que no se puede usar.",
+  not_indexed: "Falta indexar la base de conocimiento: ejecuta pnpm rag:index.",
 };
 
 /** Error de modelos con un `kind` estable y un mensaje apto para mostrar. */
