@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `rag-index`.
+- Siguiente paso: feature `chat-answer`.
 - Bloqueador actual: ninguno.
-- Última verificación: `chat-ui` aceptada; `./init.sh` en verde.
+- Última verificación: `rag-index` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -70,3 +70,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 79 tests; validación en navegador a 390×844 y 1280×800 sin errores de consola.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `rag-index`.
+
+### Sesión 006 — `rag-index`
+
+- Fecha: 2026-12-09
+- Objetivo: fase offline del RAG y búsqueda.
+- Completado: `src/ai/rag` (troceado, embeddings, índice incremental, búsqueda coseno), `pnpm rag:index`, `pnpm rag:compare` y `evals/retrieval.jsonl`; modelo de embeddings cambiado a `bge-m3` tras medir.
+- Verificación ejecutada: `./init.sh` → 0; 94 tests; dos ejecuciones reales de `pnpm rag:index`; comparación de 3 modelos de embeddings.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `chat-answer`.

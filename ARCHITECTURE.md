@@ -34,13 +34,15 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 | `src/ai/testing/`          | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                              |
 | `src/lib/chat-contract.ts` | Contrato zod de `POST /api/chat` compartido por UI y servidor; límites de mensaje e historial                                       |
 | `src/components/chat/`     | Pantalla de chat: reducer de estados, cliente HTTP validado y componentes                                                           |
+| `src/ai/rag/`              | Troceado por secciones, embeddings (con prefijos de tarea si el modelo los usa), índice JSON incremental y búsqueda coseno          |
 
 ## Superficies en tiempo de ejecución
 
-| Superficie     | Dónde                       | Notas                               |
-| -------------- | --------------------------- | ----------------------------------- |
-| Página de chat | `src/app/page.tsx`          | Renderizado en cliente para el chat |
-| API de chat    | `src/app/api/chat/route.ts` | Node runtime, sin estado            |
-| Indexador      | `scripts/rag-index.ts`      | Escribe `.cache/rag-index.json`     |
-| Diagnóstico    | `scripts/ai-check.ts`       | Comprueba que los modelos responden |
-| Evals          | `scripts/eval.ts`           | Escribe `evals/reports/`            |
+| Superficie          | Dónde                           | Notas                                            |
+| ------------------- | ------------------------------- | ------------------------------------------------ |
+| Página de chat      | `src/app/page.tsx`              | Renderizado en cliente para el chat              |
+| API de chat         | `src/app/api/chat/route.ts`     | Node runtime, sin estado                         |
+| Indexador           | `scripts/rag-index.ts`          | Escribe `.cache/rag-index.json`                  |
+| Diagnóstico         | `scripts/ai-check.ts`           | Comprueba que los modelos responden              |
+| Comparar embeddings | `scripts/compare-embeddings.ts` | Mide acierto@4 y MRR con `evals/retrieval.jsonl` |
+| Evals               | `scripts/eval.ts`               | Escribe `evals/reports/`                         |

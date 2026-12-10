@@ -91,15 +91,21 @@
     "title": "Indexación de la base de conocimiento",
     "user_visible_behavior": "pnpm rag:index trocea knowledge/ por encabezados, genera embeddings y guarda el índice; reindexar sin cambios no recalcula embeddings.",
     "depends_on": ["knowledge-seed", "ai-provider-config"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests del troceado: ids estables, solape y límite de palabras.",
       "Tests de búsqueda: similitud coseno y top-k con vectores conocidos.",
       "Test de idempotencia: un documento sin cambios reutiliza su embedding.",
       "pnpm rag:index contra Ollama local genera el índice."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 94/94 (troceado 5, búsqueda 4, índice 6).",
+      "pnpm rag:index contra Ollama: 10 documentos, 46 fragmentos (bge-m3, 16,4 s); segunda ejecución -> 'Sin cambios: se han reutilizado todos los embeddings.' (0,0 s).",
+      "Test incremental: con un documento modificado solo se piden embeddings de ese documento; con otro modelo se recalcula todo.",
+      "pnpm rag:compare sobre evals/retrieval.jsonl (18 preguntas): nomic-embed-text 83 %/MRR 0,78; paraphrase-multilingual 100 %/0,85; bge-m3 100 %/0,97.",
+      "Validación (rubric feature-validator) -> accept: alcance respetado (sin respuestas del chat), docs y AGENTS.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Cambio de modelo de embeddings por defecto a bge-m3 decidido con medición (docs/technical-discovery.md). Los prefijos search_document/search_query solo se aplican a modelos nomic."
   },
   {
     "id": "chat-answer",

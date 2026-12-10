@@ -6,7 +6,7 @@ describe("readAiConfig", () => {
       baseUrl: "http://localhost:11434/v1",
       apiKey: "ollama",
       chatModel: "qwen2.5:3b",
-      embeddingModel: "nomic-embed-text",
+      embeddingModel: "bge-m3",
       timeoutMs: 60_000,
     });
   });

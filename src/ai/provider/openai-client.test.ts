@@ -163,7 +163,7 @@ describe("createModelClient · embed", () => {
       [1, 0],
       [0, 1],
     ]);
-    expect(requests[0]!.body).toMatchObject({ model: "nomic-embed-text", input: ["uno", "dos"] });
+    expect(requests[0]!.body).toMatchObject({ model: "bge-m3", input: ["uno", "dos"] });
   });
 
   it("no llama al servidor sin textos", async () => {

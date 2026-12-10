@@ -15,7 +15,7 @@ conocimiento) y `pnpm eval` (evaluar con preguntas de referencia).
 | Validación           | zod                                                      | Un schema para datos del club, salida del modelo y API              |
 | Cliente de modelos   | SDK `openai` con `baseURL` configurable                  | Ollama, LM Studio y la mayoría de APIs exponen el formato de OpenAI |
 | Modelo de chat       | `qwen2.5:3b` en Ollama                                   | Gratis, local, admite function calling, ~2 GB                       |
-| Modelo de embeddings | `nomic-embed-text` en Ollama                             | Gratis, local, rápido en CPU                                        |
+| Modelo de embeddings | `bge-m3` en Ollama                                       | Gratis, local, multilingüe; el mejor en la medición de abajo        |
 | Tests                | Vitest + Testing Library                                 | Unitarios, de componentes y del route handler                       |
 
 ## Data and Storage
@@ -31,6 +31,21 @@ Sin base de datos. Decisión consciente para un MVP de solo lectura:
 Con menos de 200 fragmentos, la búsqueda por similitud coseno en memoria
 tarda milisegundos: una base vectorial sería complejidad sin beneficio.
 
+## Decisión: modelo de embeddings
+
+Medido con `scripts/compare-embeddings.ts` sobre las 18 preguntas etiquetadas
+de `evals/retrieval.jsonl` (documento esperado entre los 4 primeros
+fragmentos):
+
+| Modelo                    | Acierto@4 | MRR  |
+| ------------------------- | --------- | ---- |
+| `nomic-embed-text`        | 83 %      | 0,78 |
+| `paraphrase-multilingual` | 100 %     | 0,85 |
+| `bge-m3`                  | 100 %     | 0,97 |
+
+`nomic-embed-text` está entrenado sobre todo en inglés y falla en preguntas
+como «¿Cómo me apunto si nunca he jugado?». Se elige `bge-m3`.
+
 ## Integrations
 
 ### Modelos (Ollama o compatible)
@@ -40,7 +55,7 @@ Variables de entorno (ver `.env.example`):
 - `AI_BASE_URL` (por defecto `http://localhost:11434/v1`)
 - `AI_API_KEY` (Ollama ignora el valor; otras APIs lo exigen)
 - `AI_CHAT_MODEL` (por defecto `qwen2.5:3b`)
-- `AI_EMBEDDING_MODEL` (por defecto `nomic-embed-text`)
+- `AI_EMBEDDING_MODEL` (por defecto `bge-m3`)
 
 Si el servidor de modelos no responde, la API devuelve un error tipado y la UI
 muestra un aviso claro.
