@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: backlog completado.
+- Siguiente paso: revisión humana y merge de las PRs #2 a #22, en orden.
 - Bloqueador actual: ninguno.
-- Última verificación: `evals` aceptada; `./init.sh` en verde.
+- Última verificación: las 10 features `accepted`; `./init.sh` en verde (203 tests); `pnpm eval` 20/20.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -139,3 +139,12 @@
 - Limitación: el motor de comando no se ha ejecutado con un agente real en
   esta sesión (sí con un agente de línea de comandos falso en tests).
 - Siguiente mejor paso: documentación de entrega.
+
+### Sesión 013 — documentación de entrega
+
+- Fecha: 2026-12-09
+- Completado: `README.md` con resultados, arranque, flujo, decisiones
+  medidas, cobertura del temario por módulo y limitaciones;
+  `docs/guion-demo.md` con el guion de 3 minutos y preguntas probables.
+- Verificación ejecutada: `./init.sh` → 0; enlaces del README revisados.
+- Siguiente mejor paso: revisar y mergear las PRs en orden; grabar la demo.
