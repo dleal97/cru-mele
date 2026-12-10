@@ -14,6 +14,10 @@ El entregable son dos cosas: la app y **el arnés de desarrollo con agentes que
 la ha construido** (contexto, specs, skills, subagentes, hooks, verificación
 y un orquestador propio).
 
+**▶ [Vídeo de la demo](https://youtu.be/H5sjDZtEmd8)** (9 min): la app
+funcionando, cómo responde y cómo se ha construido. Guion en
+[docs/guion-demo.md](docs/guion-demo.md).
+
 | Pregunta con fuente (RAG)                                     | Dato exacto (function calling)                                        |
 | ------------------------------------------------------------- | --------------------------------------------------------------------- |
 | ![Respuesta con fuente](docs/screenshots/despues-del-rag.png) | ![Cuota con dato consultado](docs/screenshots/herramientas-cuota.png) |
