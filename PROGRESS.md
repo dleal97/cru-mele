@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `bootstrap-stack`.
+- Siguiente paso: feature `knowledge-seed`.
 - Bloqueador actual: ninguno.
-- Última verificación: harness inicial; `./init.sh` sale con código 0 en modo pre-bootstrap.
+- Última verificación: `bootstrap-stack` aceptada; `./init.sh` en verde desde un clon limpio.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -30,3 +30,16 @@
 - Verificación ejecutada: `feature_list.json` válido; dependencias sin ciclos
   ni referencias rotas; tests de los hooks; `./init.sh` en pre-bootstrap.
 - Siguiente mejor paso: `bootstrap-stack`.
+
+### Sesión 002 — `bootstrap-stack`
+
+- Fecha: 2026-12-09
+- Objetivo: app Next.js arrancando y `./init.sh` como gate real.
+- Completado: `package.json` con versiones fijadas, TypeScript estricto,
+  ESLint, Prettier, Vitest, layout y página inicial, `ARCHITECTURE.md`,
+  `README.md`. `init.sh` comprueba Node 22 antes que nada.
+- Verificación ejecutada: `./init.sh` → 0 (también desde clon limpio);
+  `pnpm dev` → HTTP 200 con «Melé»; Node 20 falso → `init.sh` sale con 1 y
+  mensaje claro.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `knowledge-seed`.

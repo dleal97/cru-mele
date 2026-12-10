@@ -29,13 +29,13 @@ Ninguno. El dominio, el alcance y el proveedor de modelos están decididos.
 
 ## Risks
 
-| Riesgo | Impacto | Mitigación |
-| --- | --- | --- |
-| Modelo pequeño en CPU | Respuestas lentas y tool calling menos fiable | Prompts cortos con ejemplos, validación con schema, evals con umbral |
-| Alucinación de fuentes o datos | Respuestas falsas con apariencia de verdad | Solo se muestran fuentes recuperadas; datos solo vía herramientas |
-| Inyección de instrucciones | El asistente sale de su papel | Filtro de entrada, datos entre etiquetas, salida estructurada, herramientas de solo lectura |
-| Secretos en un repo público | Fuga de claves | `.env` ignorado, hook que bloquea `.env*`, gitleaks en CI |
-| Datos ficticios confundidos con reales | Información errónea sobre el club | Aviso en README, `CONTEXT.md` y la propia interfaz |
+| Riesgo                                 | Impacto                                       | Mitigación                                                                                  |
+| -------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Modelo pequeño en CPU                  | Respuestas lentas y tool calling menos fiable | Prompts cortos con ejemplos, validación con schema, evals con umbral                        |
+| Alucinación de fuentes o datos         | Respuestas falsas con apariencia de verdad    | Solo se muestran fuentes recuperadas; datos solo vía herramientas                           |
+| Inyección de instrucciones             | El asistente sale de su papel                 | Filtro de entrada, datos entre etiquetas, salida estructurada, herramientas de solo lectura |
+| Secretos en un repo público            | Fuga de claves                                | `.env` ignorado, hook que bloquea `.env*`, gitleaks en CI                                   |
+| Datos ficticios confundidos con reales | Información errónea sobre el club             | Aviso en README, `CONTEXT.md` y la propia interfaz                                          |
 
 ## Research Tasks
 

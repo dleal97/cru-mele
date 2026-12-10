@@ -5,7 +5,7 @@
     "title": "Bootstrap técnico: Next.js + TypeScript + pnpm con gate de calidad",
     "user_visible_behavior": "El repositorio arranca como app Next.js con una página inicial y ./init.sh ejecuta install, lint, formato, typecheck, tests y build.",
     "depends_on": [],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "pnpm install completa sin errores con el lockfile.",
       "pnpm lint, pnpm format:check y pnpm typecheck salen con código 0.",
@@ -13,8 +13,14 @@
       "pnpm build sale con código 0.",
       "./init.sh ejecuta el gate completo y sale con código 0."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0 (Node v22.23.5, pnpm 10.28.0): hooks 17/17, install, lint, format:check, typecheck, vitest 1/1, next build).",
+      "Clon limpio de la rama + ./init.sh -> exit 0.",
+      "pnpm dev -p 3101 + curl / -> HTTP 200 con <h1>Melé</h1>.",
+      "PATH con node v20.11.0 falso + ./init.sh -> exit 1 con 'Error: se requiere Node 22 (ver .nvmrc)'.",
+      "Validación (rubric feature-validator) -> accept: alcance respetado, sin dependencias de IA, ARCHITECTURE.md y README.md creados."
+    ],
+    "notes": "Aceptada tras validación independiente. Scaffold manual (sin create-next-app). init.sh comprueba Node 22 antes que nada."
   },
   {
     "id": "knowledge-seed",
