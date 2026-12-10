@@ -35,14 +35,18 @@ Next.js 15 (App Router) + React 19 + TypeScript estricto + Node 22 + pnpm 10.
 Sin base de datos: `data/club.json`, `knowledge/*.md` y un índice generado en
 `.cache/`.
 
-| Comando          | Qué hace                                                   |
-| ---------------- | ---------------------------------------------------------- |
-| `./init.sh`      | Gate completo: install, lint, formato, tipos, tests, build |
-| `pnpm dev`       | Arranque local en `http://localhost:3000`                  |
-| `pnpm rag:index` | Indexa `knowledge/` (requiere Ollama)                      |
-| `pnpm eval`      | Evals con preguntas de referencia (requiere Ollama)        |
+| Comando          | Qué hace                                                              |
+| ---------------- | --------------------------------------------------------------------- |
+| `./init.sh`      | Gate completo: install, lint, formato, tipos, tests, build            |
+| `pnpm dev`       | Arranque local en `http://localhost:3000`                             |
+| `pnpm rag:index` | Indexa `knowledge/` (requiere Ollama)                                 |
+| `pnpm eval`      | Evals con preguntas de referencia (requiere Ollama)                   |
+| `pnpm agent`     | Orquestador planner → implementer → validator (ver `agent/README.md`) |
 
 Modelos: `ollama pull qwen2.5:3b` y `ollama pull bge-m3`.
+
+Cambiar el modelo, un prompt, `knowledge/` o `data/` exige `pnpm eval` en
+verde (≥ 80 %) y adjuntar el informe de `evals/reports/` a la PR.
 
 Tras cambiar `knowledge/`, ejecutar `pnpm rag:index` (solo recalcula los
 documentos modificados). Para comparar modelos de embeddings:

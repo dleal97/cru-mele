@@ -24,3 +24,4 @@ de una feature y tiene un test o un mecanismo que la vigila.
 | Un mensaje con inyección detectada no llega al modelo ni al recuperador                                                 | `guardrails`         | `src/ai/answer.test.ts`                                |
 | Ninguna respuesta contiene frases del system prompt ni del prompt de herramientas                                       | `guardrails`         | `leaksPrompt` en `src/ai/guardrails.test.ts`           |
 | El historial que envía el cliente se sanea antes de llegar al modelo                                                    | `guardrails`         | `sanitizeHistory`                                      |
+| Cambios de modelo, prompt o contenido requieren `pnpm eval` ≥ 80 % con informe en la PR                                 | `evals`              | `scripts/eval.ts` (código de salida)                   |
