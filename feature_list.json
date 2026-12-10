@@ -113,14 +113,20 @@
     "title": "Endpoint de chat con prompt versionado",
     "user_visible_behavior": "POST /api/chat recibe el mensaje y el historial, llama al modelo con el system prompt versionado y la UI muestra la respuesta.",
     "depends_on": ["ai-provider-config", "chat-ui"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests del route handler con modelo falso: 200 con respuesta, 400 con entrada inválida o demasiado larga, 503 si el modelo no responde.",
       "El system prompt vive en src/ai/prompts/ con versión y test de snapshot.",
       "Prueba manual en navegador contra Ollama local."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 109/109 (prompt 3 con snapshot, orquestador 2, handler 9).",
+      "API real (pnpm dev + Ollama qwen2.5:3b): 200 en 3,4-13,6 s (la primera incluye la carga del modelo); log JSON con duración y tamaños, sin texto.",
+      "Modelo inalcanzable (AI_BASE_URL=http://localhost:9/v1) -> HTTP 503 {kind: unavailable, 'El modelo no está disponible. Comprueba que Ollama está arrancado.'}; mensaje vacío -> HTTP 400 invalid_request.",
+      "Navegador 390x844 con el modelo real: respuesta en 11,6 s, 0 errores de consola.",
+      "Validación (rubric feature-validator) -> accept: alcance respetado (sin RAG, herramientas ni guardarraíles), ARCHITECTURE.md y CONSTRAINTS.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. Hallazgo para las siguientes features: sin RAG ni herramientas el modelo inventa datos (cuota sénior '150 euros' frente a 180; 'tercer tiempo' explicado como un periodo de juego) pese a la regla del prompt. Captura en docs/screenshots/antes-del-rag.png."
   },
   {
     "id": "rag-answers-cited",

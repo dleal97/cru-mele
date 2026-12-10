@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `chat-answer`.
+- Siguiente paso: feature `rag-answers-cited`.
 - Bloqueador actual: ninguno.
-- Última verificación: `rag-index` aceptada; `./init.sh` en verde.
+- Última verificación: `chat-answer` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -79,3 +79,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 94 tests; dos ejecuciones reales de `pnpm rag:index`; comparación de 3 modelos de embeddings.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `chat-answer`.
+
+### Sesión 007 — `chat-answer`
+
+- Fecha: 2026-12-09
+- Objetivo: conectar la UI con el modelo mediante `POST /api/chat`.
+- Completado: prompt versionado con snapshot, orquestador `answerQuestion`, handler HTTP con mapa de errores y log sin texto, ruta real.
+- Verificación ejecutada: `./init.sh` → 0; 109 tests; API y navegador contra Ollama; 503 con el modelo inalcanzable. Hallazgo: sin RAG el modelo inventa datos.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `rag-answers-cited`.
