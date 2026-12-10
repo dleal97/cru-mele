@@ -26,12 +26,14 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 
 ## Módulos
 
-| Módulo                 | Responsabilidad                                                                                                                     |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/club/`        | Schema zod de los datos del club y `loadClubData()` con integridad referencial                                                      |
-| `src/lib/knowledge.ts` | Lectura de `knowledge/*.md` como documentos con `slug` y `title`                                                                    |
-| `src/ai/provider/`     | Configuración por entorno, `ModelClient` (`chat`, `embed`) sobre cualquier API compatible con OpenAI y `AiError` con `kind` estable |
-| `src/ai/testing/`      | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                              |
+| Módulo                     | Responsabilidad                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/club/`            | Schema zod de los datos del club y `loadClubData()` con integridad referencial                                                      |
+| `src/lib/knowledge.ts`     | Lectura de `knowledge/*.md` como documentos con `slug` y `title`                                                                    |
+| `src/ai/provider/`         | Configuración por entorno, `ModelClient` (`chat`, `embed`) sobre cualquier API compatible con OpenAI y `AiError` con `kind` estable |
+| `src/ai/testing/`          | Cliente de modelos falso para tests: respuestas guionizadas y embeddings deterministas                                              |
+| `src/lib/chat-contract.ts` | Contrato zod de `POST /api/chat` compartido por UI y servidor; límites de mensaje e historial                                       |
+| `src/components/chat/`     | Pantalla de chat: reducer de estados, cliente HTTP validado y componentes                                                           |
 
 ## Superficies en tiempo de ejecución
 

@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `chat-ui`.
+- Siguiente paso: feature `rag-index`.
 - Bloqueador actual: ninguno.
-- Última verificación: `ai-provider-config` aceptada; `./init.sh` en verde.
+- Última verificación: `chat-ui` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -61,3 +61,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 57 tests; `pnpm ai:check` contra Ollama local en verde.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `chat-ui`.
+
+### Sesión 005 — `chat-ui`
+
+- Fecha: 2026-12-09
+- Objetivo: pantalla de chat según `DESIGN.md` con contrato de API compartido.
+- Completado: contrato zod de `/api/chat`, cliente HTTP validado, reducer de estados, componentes y estilos, aviso de datos ficticios, capturas.
+- Verificación ejecutada: `./init.sh` → 0; 79 tests; validación en navegador a 390×844 y 1280×800 sin errores de consola.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `rag-index`.

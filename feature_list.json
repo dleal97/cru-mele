@@ -71,14 +71,19 @@
     "title": "Interfaz de chat responsive",
     "user_visible_behavior": "La página / muestra un chat móvil primero con estados vacío (con preguntas sugeridas), enviando, error y respuesta, y el aviso de datos ficticios.",
     "depends_on": ["bootstrap-stack"],
-    "status": "not_started",
+    "status": "accepted",
     "verification": [
       "Tests de componente para los estados vacío, enviando, error y respuesta.",
       "El envío está deshabilitado con mensaje vacío o mientras se espera respuesta.",
       "Revisión en navegador a 390x844 y 1280x800 sin errores de consola."
     ],
-    "evidence": [],
-    "notes": ""
+    "evidence": [
+      "./init.sh -> exit 0; vitest 79/79 (contrato 8, cliente HTTP 5, reducer 5, componente Chat 5).",
+      "Escenarios 1-4 cubiertos en Chat.test.tsx: sugerencias, envío con historial, Enter/Mayús+Enter, bloqueo con campo vacío o en espera, error del servidor y reintento sin duplicar la pregunta.",
+      "Navegador (Playwright + pnpm dev, /api/chat interceptado): 390x844 y 1280x800 sin scroll horizontal, 0 errores de consola, 0 peticiones fallidas; capturas en docs/screenshots/chat-{vacio,respuesta}-{movil,escritorio}.png.",
+      "Validación (rubric feature-validator) -> accept: sin llamadas a modelos ni endpoint, DESIGN.md respetado, ARCHITECTURE.md y CONSTRAINTS.md actualizados."
+    ],
+    "notes": "Aceptada tras validación independiente. La UI se prueba con un envío inyectado; /api/chat llega en chat-answer. El historial enviado son los últimos 10 turnos (recentHistory), independiente del texto de la pregunta para que repetir una pregunta no lo corte."
   },
   {
     "id": "rag-index",
