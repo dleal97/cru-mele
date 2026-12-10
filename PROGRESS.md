@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `club-tools`.
+- Siguiente paso: feature `guardrails`.
 - Bloqueador actual: ninguno.
-- Última verificación: `rag-answers-cited` aceptada; `./init.sh` en verde.
+- Última verificación: `club-tools` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -97,3 +97,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 126 tests; 5 preguntas reales por API y una en navegador; el caso del tercer tiempo pasa de mal a bien.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `club-tools`.
+
+### Sesión 009 — `club-tools`
+
+- Fecha: 2026-12-09
+- Objetivo: datos exactos del club mediante function calling.
+- Completado: consultas de dominio, tres herramientas de solo lectura, orquestador en dos llamadas (decisión de herramientas + respuesta estructurada), prompts 1.0.0 y 1.2.0, `maxTokens`.
+- Verificación ejecutada: `./init.sh` → 0; 148 tests; 5 preguntas reales y navegador. La cuota sénior pasa de «150 euros» inventados a 180 € reales.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `guardrails`.

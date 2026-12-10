@@ -19,3 +19,5 @@ de una feature y tiene un test o un mecanismo que la vigila.
 | Solo se muestran fuentes que se recuperaron para esa pregunta                                                           | `rag-answers-cited`  | `citedSources` en `src/ai/answer.test.ts`              |
 | Los fragmentos y la pregunta van dentro de `<documentos>` / tras `Pregunta:` y no pueden abrir ni cerrar esas etiquetas | `rag-answers-cited`  | `buildUserMessage` en `src/ai/answer.test.ts`          |
 | La salida del modelo se valida con zod antes de usarla                                                                  | `rag-answers-cited`  | `src/ai/model-output.test.ts`                          |
+| Las herramientas del modelo son de solo lectura y se ejecutan como mucho 3 por pregunta                                 | `club-tools`         | `src/ai/tools/club-tools.test.ts`                      |
+| Fechas, horarios e importes salen de `data/club.json` vía herramientas, nunca del texto libre del modelo                | `club-tools`         | prompt 1.2.0 y evals                                   |

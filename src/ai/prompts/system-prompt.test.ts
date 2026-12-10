@@ -4,7 +4,7 @@ const now = new Date("2026-12-09T17:00:00Z");
 
 describe("buildSystemPrompt", () => {
   it("coincide con el snapshot de la versión actual", () => {
-    expect(SYSTEM_PROMPT_VERSION).toBe("1.1.0");
+    expect(SYSTEM_PROMPT_VERSION).toBe("1.2.0");
     expect(buildSystemPrompt({ now })).toMatchSnapshot();
   });
 

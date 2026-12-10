@@ -32,6 +32,7 @@ export function createModelClient(config: AiConfig, options: ModelClientOptions 
         model: config.chatModel,
         messages: request.messages.map(toSdkMessage),
         temperature: request.temperature,
+        max_tokens: request.maxTokens,
       };
       if (request.tools?.length) {
         params.tools = request.tools.map((tool) => ({
