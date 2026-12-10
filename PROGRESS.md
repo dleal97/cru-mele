@@ -4,9 +4,9 @@
 
 - Ruta estándar de arranque y verificación: `./init.sh`
 - Arranque local: `pnpm dev` (requiere Ollama con `qwen2.5:3b` y `nomic-embed-text`)
-- Siguiente paso: feature `guardrails`.
+- Siguiente paso: feature `evals`.
 - Bloqueador actual: ninguno.
-- Última verificación: `club-tools` aceptada; `./init.sh` en verde.
+- Última verificación: `guardrails` aceptada; `./init.sh` en verde.
 
 ## Decisiones de la sesión del 9 de diciembre de 2026
 
@@ -106,3 +106,12 @@
 - Verificación ejecutada: `./init.sh` → 0; 148 tests; 5 preguntas reales y navegador. La cuota sénior pasa de «150 euros» inventados a 180 € reales.
 - Validación: rubric de `feature-validator` → `accept`.
 - Siguiente mejor paso: `guardrails`.
+
+### Sesión 010 — `guardrails`
+
+- Fecha: 2026-12-09
+- Objetivo: proteger el asistente frente a inyección de instrucciones.
+- Completado: filtro de entrada, saneado del historial, detección de fugas del prompt, log del guardarraíl.
+- Verificación ejecutada: `./init.sh` → 0; 177 tests; 3 ataques reales bloqueados en milisegundos y 2 preguntas legítimas respondidas.
+- Validación: rubric de `feature-validator` → `accept`.
+- Siguiente mejor paso: `evals`.

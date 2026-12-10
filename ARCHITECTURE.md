@@ -40,17 +40,20 @@ scripts/            CLIs (indexar, evaluar) que reutilizan src/
 | `src/ai/answer.ts`         | Orquestador `answerQuestion`: recupera fragmentos, llama al modelo con salida estructurada y filtra fuentes; independiente de HTTP                                                   |
 | `src/ai/model-output.ts`   | Schema zod y JSON Schema de la salida del modelo (`answer`, `sources`, `confidence`)                                                                                                 |
 | `src/ai/tools/`            | Herramientas del club (definiciones JSON Schema, validación zod de argumentos, ejecución que nunca lanza, máximo 3)                                                                  |
+| `src/ai/guardrails.ts`     | Filtro de inyección de entrada, saneado del historial y detección de fugas del prompt en la salida                                                                                   |
 | `src/app/api/chat/`        | `createChatHandler` (validación, mapa de errores a HTTP, log JSON) y la ruta `POST`                                                                                                  |
 
 ## Flujo de una pregunta
 
 ```text
 POST /api/chat ─► validar contrato
+                 ─► guardarraíl de entrada (inyección → rechazo sin llamar al modelo; historial saneado)
                  ├─► recuperar 4 fragmentos (bge-m3)          ┐ en paralelo
                  └─► decidir herramientas (qwen2.5:3b, tools) ┘
                  ─► ejecutar herramientas sobre data/club.json
                  ─► respuesta (qwen2.5:3b, JSON Schema) con <documentos> y <datos_del_club>
                  ─► validar con zod, filtrar fuentes, calcular confianza
+                 ─► guardarraíl de salida (fuga del prompt → rechazo)
 ```
 
 Herramientas y JSON Schema van en llamadas distintas: con ambos en la misma
